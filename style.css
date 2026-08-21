@@ -1,0 +1,86 @@
+/* 最初に書く */
+* { 
+    box-sizing: border-box;
+  }
+  
+/* ①body全体のベース */
+body {
+background-color: rgb(244, 220, 184);
+font-family: 'Noto Sans JP', sans-serif;
+color: hsla(0, 3%, 6%, 0.26);
+margin: 0;
+padding: 32px;
+}
+
+#site-title{
+    font-size: 56px;
+    font-weight: 700;
+    text-align: center;
+    color: #2c04f7;
+}
+
+.site-description{
+    text-align: center;
+    color: #0c031d;
+    line-height:1.7;
+}
+
+p {
+    line-height: 1.7;
+    color: #04234a;
+}
+
+h2 {
+    line-height: 1.7;
+    color: #04234a;
+}
+
+h3 {
+    line-height: 1.7;
+    color: #04234a;
+}
+h4 {
+    line-height: 1.7;
+    color: #04234a;
+}
+li {
+    line-height: 1.7;
+    color: #04234a;
+}
+
+ a { color: #3ab7e4; }
+
+
+/* ボックスモデル */
+.item-card{
+    width: fit-content;
+    background-color: rgb(244, 220, 184);
+    margin: none;
+    border: 2px solid #09326b;
+    padding: 1px;
+    box-shadow:hsla(0, 3%, 6%, 0.26);
+}
+
+img{
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.reaction-form{
+    display: felx;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.submit-btn {
+    background-color: #3ab7e4;
+    color: #b32525;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+  <head> 
+    <meta charset="UTF-8">
+    <title>推しコレクション</title>
+
+     <!-- ① Webフォントを読み込む（Google Fonts） -->    
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+     <!-- ② 自分で書くCSSファイルを読み込む -->
+     <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!--タイトル-->
+    <h1 id = "site-title">【レッサー・ユリィ】コレクション</h1>
+    <p class = "site-description">画家 レッサー・ユリィの魅力を紹介するサイトです。</p>
+
+    <!--アクションカード-->
+        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3z5R6mfHnMwJTn_hLZF_o1d7XnGaOabWj8QT0uIGlOl8fUS_KnV11_TmkNKFQAAc7FGy9of2aoBFFVxM"
+            alt="レッサー・ユリィ"
+        >
+    <a href="https://www.israel-culture-japan.com/discover/%E7%9F%A5%E3%82%89%E3%82%8C%E3%81%96%E3%82%8B%E7%94%BB%E5%AE%B6-%E3%83%AC%E3%83%83%E3%82%B5%E3%83%BC%E3%83%BB%E3%83%A6%E3%83%AA%E3%82%A3"
+    target="_blank">
+        詳細はこちら        
+    </a>
+
+    <!--本文-->
+    <p>主な作品</p>
+ <div  class="item-card">
+    <h2 class = "item-title">夜のポツダム広場</h2>
+    <img src="https://static.wixstatic.com/media/e8bbc3_496234dc6fe74b3b90a23052a9e66f13~mv2.jpg/v1/fill/w_1071,h_563,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/e8bbc3_496234dc6fe74b3b90a23052a9e66f13~mv2.jpg"
+            alt="作品"
+        ><br>
+    <p class="item-category">油絵</p>
+<div>
+    <p class="item-description">1920年代半ば</p>
+</div>
+</div>
+<br>
+
+<div  class="item-card">
+    <h2 class = "item-title">赤い絨毯</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_UIKgfQUgES-Mj_qCnRNOQuHX7ArZgXmdmv8ONwaWNw&s=10"
+            alt="作品"
+        ><br>
+    <p class="item-category">油絵</p>
+<div>
+    <p class="item-description">1889年</p>
+</div>
+</div>
+<br>
+
+<div  class="item-card">
+    <h2 class = "item-title">冬のベルリン</h2>
+        <img src="https://mall.aflo.com/upload/atelier/save_image/AP_185257293.jpg"
+            alt="作品"
+        ><br>
+    <p class="item-category">油絵</p>
+<div>
+    <p class="item-description">1920年代半ば</p>
+</div>
+</div>
+<br>
+
+    <!--交友のあった画家（TSから生成）-->
+    <section>
+        <h2>交友のあった画家</h2>
+        <div id="item-list"></div>
+    </section>
+
+    <!--リアクションフォーム-->
+    <section>
+        <h2>リアクション</h2>
+        <form class="reaction-form">
+          <label>気持ちを選んでね</label><br>
+          <input type="radio" name="reaction" value="like">好き！
+          <input type="radio" name="reaction" value="want">気になる！
+          <input type="radio" name="reaction" value="wow">すごい！
+          <input type="radio" name="reaction" value="Ury">ユリィ🤪！
+          <br>
+          <p id="form-message"></p>
+          <button type="button" class="submit-btn">送る</button>
+        </form>
+        <br>
+        <button id = "like-btn" type="button" class="submit-btn">⭐いいね</button> 
+        <span id="like-count">0</span>
+    </section> 
+    <script src="script.js"></script>
+
+　</body>
+
+</html>
+
+
+
+
