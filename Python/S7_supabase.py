@@ -11,8 +11,8 @@ Original file is located at
 
 from supabase import create_client
 
-url = "https://tuwstvtlcrpootvvjeks.supabase.co"
-key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR1d3N0dnRsY3Jwb290dnZqZWtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkxMjA3OTMsImV4cCI6MjEwNDY5Njc5M30.sGihJfiIrlmWJ3NLFYY7JzZFKPzpXJxJGqpnJmY5KvE"
+url = "ここに自分のProject URLを入れる"
+key = "ここに自分のanon keyを入れる"
 
 supabase = create_client(url,key)
 print("接続しました")
