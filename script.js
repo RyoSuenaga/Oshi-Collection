@@ -52,3 +52,33 @@ const renderItems = (itemList) => {
     });
 };
 renderItems(items);
+
+const SUPABASE_URL = "https://tuwstvtlcrpootvvjeks.supabase.co";
+const SUPABASE_KEY = "sb_publishable_E9ZLLg7ZIu9uO_TTV8Ky_w_6XUyGB8H";
+
+async function loadItems() {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/items?select=*`, {
+    headers: {
+      apikey: SUPABASE_KEY
+    }
+  });
+  const data = await res.json();
+  renderItmes(data);
+}
+
+loadItems();
+
+function renderItems(items) {
+  const list = document.getElementById("item-list");
+  list.innerHTML = "";
+
+  for (const item of items) {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <h3>${item.title}</h3>
+      <p class="category">${item.category}</p>
+      <p>${item.description ?? ""}</p>
+    `;
+    list.appendChild(card);
+  }
