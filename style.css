@@ -53,12 +53,21 @@ li {
 
 /* ボックスモデル */
 .item-card{
-    width: fit-content;
-    background-color: rgb(244, 220, 184);
-    margin: none;
+    width: 360px;          /* 全カード同じ幅 */
+    max-width: 100%;       /* スマホでははみ出さない */
+    background-color: #fff;
+    margin: 0;
     border: 2px solid #09326b;
-    padding: 1px;
-    box-shadow:hsla(0, 3%, 6%, 0.26);
+    padding: 16px;
+    box-shadow: 0 2px 6px hsla(0, 3%, 6%, 0.26);
+}
+
+/* カード内の画像は高さをそろえる（はみ出す部分はトリミング） */
+.item-card img{
+    width: 100%;
+    max-width: none;
+    height: 200px;
+    object-fit: cover;
 }
 
 img{

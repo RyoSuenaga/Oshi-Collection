@@ -32,27 +32,6 @@ if (likeBtn && likeCount) {
         }
     });
 }
-const items = [
-    { title: 'ゴッホ', category: '交友', description: 'オランダ出身の後期印象派の画家', id: 1 },
-    { title: 'モネ', category: '交友', description: 'フランス印象派の中心的な画家', id: 2 },
-];
-const renderItems = (itemList) => {
-    const container = document.querySelector('#item-list');
-    if (!container)
-        return;
-    container.innerHTML = '';
-    itemList.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
-      <h3 class="item-title">${item.title}</h3>
-      <p class="item-description">${item.description}</p>
-    `;
-        container.appendChild(card);
-    });
-};
-renderItems(items);
-
 const SUPABASE_URL = "https://tuwstvtlcrpootvvjeks.supabase.co";
 const SUPABASE_KEY = "sb_publishable_E9ZLLg7ZIu9uO_TTV8Ky_w_6XUyGB8H";
 
@@ -63,7 +42,7 @@ async function loadItems() {
     }
   });
   const data = await res.json();
-  renderItmes(data);
+  renderItems(data);
 }
 
 loadItems();
@@ -82,3 +61,63 @@ function renderItems(items) {
     `;
     list.appendChild(card);
   }
+}
+
+async function addItem(title, category, description) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/items`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_KEY,
+      "Content-Type": "application/json",
+      Prefer: "return=representation"
+    },
+    body: JSON.stringify({ title, category, description })
+  });
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.message ?? `エラー（${res.status}）`);
+  }
+
+  const data = await res.json();
+  console.log(res.status, data);document.getElementById("add-btn").addEventListener("click", async () => {
+  const title = document.getElementById("input-title").value;
+  const category = document.getElementById("input-category").value;
+  const description = document.getElementById("input-description").value;
+
+  await addItem(title, category, description);
+
+  document.getElementById("input-title").value = "";
+  document.getElementById("input-category").value = "";
+  document.getElementById("input-description").value = "";
+
+  await loadItems();
+});
+}
+
+document.getElementById("add-btn").addEventListener("click", async () => {
+  const msg = document.getElementById("form-message");
+  const btn = document.getElementById("add-btn");
+
+  const title = document.getElementById("input-title").value;
+  const category = document.getElementById("input-category").value;
+  const description = document.getElementById("input-description").value;
+
+  btn.disabled = true;
+  msg.textContent = "追加中...";
+
+  try {
+    await addItem(title, category, description);
+
+    document.getElementById("input-title").value = "";
+    document.getElementById("input-category").value = "";
+    document.getElementById("input-description").value = "";
+
+    await loadItems();
+    msg.textContent = "追加しました！";
+  } catch (e) {
+    msg.textContent = "失敗しました：" + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
